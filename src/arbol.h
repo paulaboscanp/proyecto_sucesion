@@ -17,4 +17,6 @@ public:
     Nodo* obtenerRaiz();
 };
 
+void pruebaArbol();
+
 #endif

@@ -117,3 +117,33 @@ void ArbolBinario::mostrarArbol(Nodo* actual) {
     mostrarArbol(actual->izquierdo);
     mostrarArbol(actual->derecho);
 }
+
+void pruebaArbol() {
+    Nodo a;
+    Nodo b;
+    Nodo c;
+
+    a.id = 1;
+    b.id = 2;
+    c.id = 3;
+
+    a.name = "A";
+    b.name = "B";
+    c.name = "C";
+
+    insertarHijo(&a, &b);
+    insertarHijo(&a, &c);
+
+    ArbolBinario arbol;
+
+    cout << endl;
+    cout << "Recorrido de prueba:" << endl;
+    arbol.mostrarArbol(&a);
+
+    Nodo* encontrado = arbol.buscarNodo(&a, 2);
+
+    if (encontrado != nullptr) {
+        cout << "Nodo encontrado: "
+             << encontrado->id << endl;
+    }
+}

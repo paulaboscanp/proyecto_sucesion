@@ -8,5 +8,7 @@ int main() {
 
     arbol.cargarCSV();
 
+    pruebaArbol();
+
     return 0;
 }
