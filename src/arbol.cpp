@@ -66,3 +66,21 @@ void ArbolBinario::cargarCSV() {
 
     archivo.close();
 }
+
+Nodo* ArbolBinario::buscarNodo(Nodo* actual, int id) {
+    if (actual == nullptr) {
+        return nullptr;
+    }
+
+    if (actual->id == id) {
+        return actual;
+    }
+
+    Nodo* encontrado = buscarNodo(actual->izquierdo, id);
+
+    if (encontrado != nullptr) {
+        return encontrado;
+    }
+
+    return buscarNodo(actual->derecho, id);
+}
