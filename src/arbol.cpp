@@ -84,3 +84,23 @@ Nodo* ArbolBinario::buscarNodo(Nodo* actual, int id) {
 
     return buscarNodo(actual->derecho, id);
 }
+
+bool insertarHijo(Nodo* padre, Nodo* nuevo) {
+    if (padre == nullptr || nuevo == nullptr) {
+        return false;
+    }
+
+    if (padre->izquierdo == nullptr) {
+        padre->izquierdo = nuevo;
+        nuevo->padre = padre;
+        return true;
+    }
+
+    if (padre->derecho == nullptr) {
+        padre->derecho = nuevo;
+        nuevo->padre = padre;
+        return true;
+    }
+
+    return false;
+}
