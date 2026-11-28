@@ -146,4 +146,48 @@ void pruebaArbol() {
         cout << "Nodo encontrado: "
              << encontrado->id << endl;
     }
+    Nodo ejemplo;
+
+    ejemplo.id = 10;
+    ejemplo.name = "Carlos";
+    ejemplo.last_name = "Perez";
+    ejemplo.age = 30;
+    ejemplo.gender = 'H';
+
+    cout << endl;
+
+    if (validarDatos(&ejemplo)) {
+        cout << "Datos invalidos" << endl;
+    } else {
+        cout << "Datos validos" << endl;
+    }
+
+}
+
+bool validarDatos(Nodo* actual) {
+    if (actual == nullptr) {
+        return false;
+    }
+
+    if (actual->id <= 0) {
+        return false;
+    }
+
+    if (actual->name.empty()) {
+        return false;
+    }
+
+    if (actual->last_name.empty()) {
+        return false;
+    }
+
+    if (actual->age < 0) {
+        return false;
+    }
+
+    if (actual->gender != 'H' && actual->gender != 'M') {
+        return false;
+    }
+
+    return true;
 }

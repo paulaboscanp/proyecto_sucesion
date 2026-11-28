@@ -17,6 +17,8 @@ public:
     Nodo* obtenerRaiz();
 };
 
+bool validarDatos(Nodo* actual);
+
 void pruebaArbol();
 
 #endif
