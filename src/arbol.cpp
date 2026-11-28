@@ -104,3 +104,16 @@ bool insertarHijo(Nodo* padre, Nodo* nuevo) {
 
     return false;
 }
+
+void ArbolBinario::mostrarArbol(Nodo* actual) {
+    if (actual == nullptr) {
+        return;
+    }
+
+    cout << actual->id << " - "
+         << actual->name << " "
+         << actual->last_name << endl;
+
+    mostrarArbol(actual->izquierdo);
+    mostrarArbol(actual->derecho);
+}
