@@ -10,5 +10,7 @@ int main() {
 
     pruebaArbol();
 
+    pruebaModificacion();
+
     return 0;
 }

@@ -191,3 +191,31 @@ bool validarDatos(Nodo* actual) {
 
     return true;
 }
+
+void pruebaModificacion() {
+    Nodo ejemplo;
+
+    ejemplo.id = 20;
+    ejemplo.name = "Pedro";
+    ejemplo.last_name = "Lopez";
+    ejemplo.age = 25;
+    ejemplo.gender = 'H';
+
+    Nodo* actual = &ejemplo;
+
+    cout << endl;
+    cout << "Datos originales:" << endl;
+    cout << actual->name << " "
+         << actual->last_name << " - "
+         << actual->age << endl;
+
+    actual->name = "Pablo";
+    actual->age = 26;
+
+    if (validarDatos(actual)) {
+        cout << "Datos modificados:" << endl;
+        cout << actual->name << " "
+             << actual->last_name << " - "
+             << actual->age << endl;
+    }
+}

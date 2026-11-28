@@ -19,6 +19,8 @@ public:
 
 bool validarDatos(Nodo* actual);
 
+void pruebaModificacion();
+
 void pruebaArbol();
 
 #endif
