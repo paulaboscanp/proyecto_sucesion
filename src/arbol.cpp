@@ -162,6 +162,26 @@ void pruebaArbol() {
         cout << "Datos validos" << endl;
     }
 
+        cout << endl;
+    cout << "Pruebas adicionales:" << endl;
+
+    if (arbol.buscarNodo(&a, 99) == nullptr) {
+        cout << "Nodo no encontrado" << endl;
+    }
+
+    Nodo d;
+    d.id = 4;
+    d.name = "D";
+
+    if (!insertarHijo(&a, &d)) {
+        cout << "El nodo ya tiene dos hijos" << endl;
+    }
+
+    ejemplo.age = -5;
+
+    if (!validarDatos(&ejemplo)) {
+        cout << "Edad invalida" << endl;
+    }
 }
 
 bool validarDatos(Nodo* actual) {
