@@ -13,7 +13,7 @@ int main() {
         cout << endl;
         cout << "----- MENU PRINCIPAL -----" << endl;
         cout << "1. Mostrar datos del CSV" << endl;
-        cout << "2. Prueba del arbol" << endl;
+        cout << "2. Mostrar registros vivos" << endl;
         cout << "3. Prueba de modificacion" << endl;
         cout << "4. Salir" << endl;
         cout << "Seleccione una opcion: ";
@@ -35,7 +35,7 @@ int main() {
                 break;
 
             case 2:
-                pruebaArbol();
+                arbol.mostrarVivos(arbol.obtenerRaiz());
                 break;
 
             case 3:

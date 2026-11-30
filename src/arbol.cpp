@@ -267,3 +267,18 @@ void ArbolBinario::insertarNodo(Nodo* nuevo) {
         }
     }
 }
+
+void ArbolBinario::mostrarVivos(Nodo* actual) {
+    if (actual == nullptr) {
+        return;
+    }
+
+    if (!actual->is_dead) {
+        cout << actual->id << " - "
+             << actual->name << " "
+             << actual->last_name << endl;
+    }
+
+    mostrarVivos(actual->izquierdo);
+    mostrarVivos(actual->derecho);
+}

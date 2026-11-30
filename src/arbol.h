@@ -14,6 +14,7 @@ public:
     void insertarNodo(Nodo* nuevo);
     void cargarCSV();
     void mostrarArbol(Nodo* actual);
+    void mostrarVivos(Nodo* actual);
     Nodo* obtenerRaiz();
 };
 
