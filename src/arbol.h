@@ -16,6 +16,7 @@ public:
     void mostrarArbol(Nodo* actual);
     void mostrarVivos(Nodo* actual);
     void modificarNodo();
+    bool validarArbol(Nodo* actual, Nodo* padre);
     Nodo* obtenerRaiz();
 };
 

@@ -341,3 +341,16 @@ void ArbolBinario::modificarNodo() {
 
     cout << "Datos modificados correctamente" << endl;
 }
+
+bool ArbolBinario::validarArbol(Nodo* actual, Nodo* padre) {
+    if (actual == nullptr) {
+        return true;
+    }
+
+    if (actual->padre != padre) {
+        return false;
+    }
+
+    return validarArbol(actual->izquierdo, actual) &&
+           validarArbol(actual->derecho, actual);
+}

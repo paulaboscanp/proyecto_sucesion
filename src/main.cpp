@@ -7,6 +7,10 @@ using namespace std;
 int main() {
     ArbolBinario arbol;
     arbol.cargarCSV();
+    if (!arbol.validarArbol(arbol.obtenerRaiz(), nullptr)) {
+        cout << "Error en la estructura del arbol" << endl;
+        return 1;
+    }
     int opcion;
 
     do {
