@@ -287,7 +287,13 @@ void ArbolBinario::modificarNodo() {
     int id;
 
     cout << "Ingrese el ID del nodo: ";
-    cin >> id;
+
+    if (!(cin >> id)) {
+        cin.clear();
+        cin.ignore(10000, '\n');
+        cout << "ID invalido" << endl;
+        return;
+    }
 
     Nodo* actual = buscarNodo(raiz, id);
 
@@ -309,6 +315,20 @@ void ArbolBinario::modificarNodo() {
 
     cout << "Edad: ";
     cin >> copia.age;
+
+    int estado;
+
+    cout << "Fallecido (0/1): ";
+    cin >> estado;
+
+    if (cin.fail() || (estado != 0 && estado != 1)) {
+        cin.clear();
+        cin.ignore(10000, '\n');
+        cout << "Estado invalido" << endl;
+        return;
+    }
+
+    copia.is_dead = estado;
 
     if (cin.fail() || !validarDatos(&copia)) {
         cin.clear();
