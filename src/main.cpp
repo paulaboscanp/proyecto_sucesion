@@ -1,4 +1,5 @@
 #include <iostream>
+#include <limits>
 #include "arbol.h"
 
 using namespace std;
@@ -15,7 +16,17 @@ int main() {
         cout << "3. Prueba de modificacion" << endl;
         cout << "4. Salir" << endl;
         cout << "Seleccione una opcion: ";
-        cin >> opcion;
+            if (!(cin >> opcion)) {
+                if (cin.eof()) {
+                    return 0;
+                }
+
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "Debe ingresar un numero" << endl;
+                opcion = 0;
+                continue;
+            }
 
         switch (opcion) {
             case 1:
