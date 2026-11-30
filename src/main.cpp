@@ -14,7 +14,7 @@ int main() {
         cout << "----- MENU PRINCIPAL -----" << endl;
         cout << "1. Mostrar datos del CSV" << endl;
         cout << "2. Mostrar registros vivos" << endl;
-        cout << "3. Prueba de modificacion" << endl;
+        cout << "3. Modificar datos" << endl;
         cout << "4. Salir" << endl;
         cout << "Seleccione una opcion: ";
             if (!(cin >> opcion)) {
@@ -39,7 +39,7 @@ int main() {
                 break;
 
             case 3:
-                pruebaModificacion();
+                arbol.modificarNodo();
                 break;
 
             case 4:

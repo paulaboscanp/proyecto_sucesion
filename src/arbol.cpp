@@ -282,3 +282,42 @@ void ArbolBinario::mostrarVivos(Nodo* actual) {
     mostrarVivos(actual->izquierdo);
     mostrarVivos(actual->derecho);
 }
+
+void ArbolBinario::modificarNodo() {
+    int id;
+
+    cout << "Ingrese el ID del nodo: ";
+    cin >> id;
+
+    Nodo* actual = buscarNodo(raiz, id);
+
+    if (actual == nullptr) {
+        cout << "Nodo no encontrado" << endl;
+        return;
+    }
+
+    Nodo copia = *actual;
+
+    cout << "Nombre: ";
+    cin >> copia.name;
+
+    cout << "Apellido: ";
+    cin >> copia.last_name;
+
+    cout << "Genero (H/M): ";
+    cin >> copia.gender;
+
+    cout << "Edad: ";
+    cin >> copia.age;
+
+    if (cin.fail() || !validarDatos(&copia)) {
+        cin.clear();
+        cin.ignore(10000, '\n');
+        cout << "Datos invalidos" << endl;
+        return;
+    }
+
+    *actual = copia;
+
+    cout << "Datos modificados correctamente" << endl;
+}
