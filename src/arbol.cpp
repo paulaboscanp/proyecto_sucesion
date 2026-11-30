@@ -197,7 +197,7 @@ bool validarDatos(Nodo* actual) {
         return false;
     }
 
-    if (actual->age < 0) {
+    if (actual->age < 0 || actual->age > 120) {
         return false;
     }
 
@@ -304,11 +304,13 @@ void ArbolBinario::modificarNodo() {
 
     Nodo copia = *actual;
 
+    cin.ignore(10000, '\n');
+
     cout << "Nombre: ";
-    cin >> copia.name;
+    getline(cin, copia.name);
 
     cout << "Apellido: ";
-    cin >> copia.last_name;
+    getline(cin, copia.last_name);
 
     cout << "Genero (H/M): ";
     cin >> copia.gender;
