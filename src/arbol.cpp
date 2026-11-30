@@ -57,11 +57,7 @@ void ArbolBinario::cargarCSV() {
         getline(ss, dato, ',');
         nuevo->is_boss = stoi(dato);
 
-        cout << nuevo->id << " "
-             << nuevo->name << " "
-             << nuevo->last_name << endl;
-
-        delete nuevo;
+        insertarNodo(nuevo);
     }
 
     archivo.close();
@@ -157,9 +153,9 @@ void pruebaArbol() {
     cout << endl;
 
     if (validarDatos(&ejemplo)) {
-        cout << "Datos invalidos" << endl;
+    cout << "Datos validos" << endl;
     } else {
-        cout << "Datos validos" << endl;
+        cout << "Datos invalidos" << endl;
     }
 
         cout << endl;
@@ -237,5 +233,37 @@ void pruebaModificacion() {
         cout << actual->name << " "
              << actual->last_name << " - "
              << actual->age << endl;
+    }
+}
+
+void ArbolBinario::insertarNodo(Nodo* nuevo) {
+    if (raiz == nullptr) {
+        raiz = nuevo;
+        return;
+    }
+
+    Nodo* actual = raiz;
+
+    while (actual != nullptr) {
+        if (nuevo->id < actual->id) {
+            if (actual->izquierdo == nullptr) {
+                actual->izquierdo = nuevo;
+                nuevo->padre = actual;
+                return;
+            }
+
+            actual = actual->izquierdo;
+        } else if (nuevo->id > actual->id) {
+            if (actual->derecho == nullptr) {
+                actual->derecho = nuevo;
+                nuevo->padre = actual;
+                return;
+            }
+
+            actual = actual->derecho;
+        } else {
+            delete nuevo;
+            return;
+        }
     }
 }

@@ -6,6 +6,7 @@ using namespace std;
 
 int main() {
     ArbolBinario arbol;
+    arbol.cargarCSV();
     int opcion;
 
     do {
@@ -30,7 +31,7 @@ int main() {
 
         switch (opcion) {
             case 1:
-                arbol.cargarCSV();
+                arbol.mostrarArbol(arbol.obtenerRaiz());
                 break;
 
             case 2:
